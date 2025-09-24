@@ -45,6 +45,11 @@
 			path = DepositInvestUITests;
 			sourceTree = "<group>";
 		};
+		328570D32E833ADE00F27C36 /* Helpers */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Helpers;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +80,7 @@
 		3285709D2E7A177300F27C36 = {
 			isa = PBXGroup;
 			children = (
+				328570D32E833ADE00F27C36 /* Helpers */,
 				328570A82E7A177300F27C36 /* DepositInvest */,
 				328570B62E7A177400F27C36 /* DepositInvestTests */,
 				328570C02E7A177400F27C36 /* DepositInvestUITests */,
@@ -109,6 +115,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				328570A82E7A177300F27C36 /* DepositInvest */,
+				328570D32E833ADE00F27C36 /* Helpers */,
 			);
 			name = DepositInvest;
 			packageProductDependencies = (
