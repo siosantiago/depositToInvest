@@ -5,10 +5,14 @@
 //  Created by Santiago Jaramillo Franzoni on 9/16/25.
 //
 
+// TODO: Every view that opens should try to follow this
+// https://developer.apple.com/videos/play/wwdc2024/10145/
+
+
 import SwiftUI
 
 enum TargetPage: Identifiable, View {
-    case toolbar, sheet
+    case toolbar, sheet, view
     var id: Self { self }
     var body: some View {
         switch self {
@@ -16,7 +20,10 @@ enum TargetPage: Identifiable, View {
             ToolbarView()
         case .sheet:
             Text("Sheet")
+        case .view:
+            StockListView()
         }
+    
     }
 }
 
@@ -28,7 +35,7 @@ struct ContentView: View {
                 VStack(spacing: 25) {
                     RoundedRectangle(cornerRadius: 30)
                         .fill(Color.blue.opacity(0.15))
-                        .f0rame(height: 220)
+                        .frame(height: 220)
                         
                 }
                 HStack {
@@ -67,7 +74,7 @@ struct ContentView: View {
             .buttonStyle(.borderedProminent)
             .toolbar {
                 ToolbarItem(placement: .title) {
-                    Text("Investing")
+                    Text("Rascacielos")
                         .font(.title)
                         .bold()
                 }
@@ -80,8 +87,12 @@ struct ContentView: View {
                         Button("Profile", systemImage: "person") {
                                 // Duplicate action.
                         }
+                        Button("Stocks", systemImage: "chart.line.uptrend.xyaxis") {
+                            selectedPage = .view
+                        }
                         Button("Settings", systemImage: "gear") {
                             // Delete action.
+                            
                         }
                         
                     } label: {

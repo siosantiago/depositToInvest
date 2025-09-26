@@ -12,19 +12,23 @@ struct ToolbarView: View {
     var body: some View {
         NavigationStack {
             Text("Here show how the money is going")
-                .navigationTitle("Granular View")
                 .toolbar {
+                    ToolbarItem(placement: .title) {
+                        Text("Granular View")
+                            .font(.title)
+                            .bold()
+                    }
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done", systemImage: "checkmark") {
                             dismiss()
                         }
                     }
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel", systemImage: "xmark") {
+                        Button("Dismiss", systemImage: "house") {
                             dismiss()
                         }
                     }
-                }
+                }.backgroundStyle(Color(.systemBackground))
         }
     }
 }
