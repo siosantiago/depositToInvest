@@ -19,7 +19,7 @@ enum TargetPage: Identifiable, View {
         case .toolbar:
             ToolbarView()
         case .sheet:
-            Text("Sheet")
+            QuestionaireListView()
         case .view:
             StockListView()
         }
@@ -85,7 +85,7 @@ struct ContentView: View {
                             selectedPage = .toolbar
                         }
                         Button("Profile", systemImage: "person") {
-                                // Duplicate action.
+                            selectedPage = .sheet
                         }
                         Button("Stocks", systemImage: "chart.line.uptrend.xyaxis") {
                             selectedPage = .view
