@@ -47,7 +47,6 @@ struct QuestionaireListView: View {
                             Spacer()
                             
                         }.listRowSeparator(.hidden)
-                        .listRowBackground(Color.white)
                     }
                     
                     
