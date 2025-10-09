@@ -7,29 +7,14 @@
 
 import SwiftUI
 
-enum TargetPage: Identifiable, View {
-    case toolbar, sheet, view, signInUIView
-    var id: Self { self }
-    var body: some View {
-        switch self {
-        case .toolbar:
-            ToolbarView()
-        case .sheet:
-            QuestionaireListView()
-        case .view:
-            StockListView()
-        case .signInUIView:
-            SignInUIView()
-        }
-    
-        
-    
-    }
-}
-
-
 struct RascacielosMainUIView: View {
-    @State private var selectedPage: TargetPage?
+    
+    enum Page: Identifiable {
+            case toolbar, sheet, view, signInUIView, settings
+            var id: Self { self }
+    }
+    
+    @State private var selectedPage: Page?
 
     var body: some View {
         NavigationStack {
@@ -38,7 +23,6 @@ struct RascacielosMainUIView: View {
                     RoundedRectangle(cornerRadius: 30)
                         .fill(Color.blue.opacity(0.15))
                         .frame(height: 220)
-                    
                 }
                 HStack {
                     VStack(alignment: .leading, spacing: 6) {
@@ -80,25 +64,23 @@ struct RascacielosMainUIView: View {
                         .font(.title)
                         .bold()
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Menu {
-                        Button("Home", systemImage: "house") {
-                            // Rename action.
-                            selectedPage = .toolbar
-                        }
-                        Button("Profile", systemImage: "person") {
-                            selectedPage = .sheet
-                        }
-                        Button("Stocks", systemImage: "chart.line.uptrend.xyaxis") {
-                            selectedPage = .view
-                        }
-                        Button("Settings", systemImage: "gear") {
-                            // Delete action.
-                            
-                        }
-                        Button("Sign in", systemImage: "key") {
-                            selectedPage = .signInUIView
-                        }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Menu {
+                            Button("Home", systemImage: "house") {
+                                selectedPage = .toolbar
+                            }
+                            Button("Profile", systemImage: "person") {
+                                selectedPage = .sheet
+                            }
+                            Button("Stocks", systemImage: "chart.line.uptrend.xyaxis") {
+                                selectedPage = .view
+                            }
+                            Button("Settings", systemImage: "gear") {
+                                selectedPage = .settings
+                            }
+                            Button("Sign in", systemImage: "key") {
+                                selectedPage = .signInUIView
+                            }
                         
                     } label: {
                         Image(systemName: "line.3.horizontal")
@@ -106,10 +88,48 @@ struct RascacielosMainUIView: View {
                     
                 }
             }
-            .fullScreenCover(item: $selectedPage) {
-                presentedView in presentedView
+            .navigationDestination(item: $selectedPage) {
+                page in
+                switch page {
+                case .toolbar:
+                    ToolbarView()
+                case .sheet:
+                    QuestionaireListView()
+                case .view:
+                    StockListView()
+                case .signInUIView:
+                    AuthenticationView()
+                case .settings:
+                    SettingsView()
+                }
             }
         }
+    }
+}
+
+struct SettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: 30) {
+            Image(systemName: "gearshape.fill")
+                .font(.system(size: 80))
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, .gray)
+                .padding()
+
+            Text("Settings")
+                .font(.largeTitle.bold())
+
+            Button("Done") {
+                dismiss()
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.green)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color(.systemGray6))
+        .ignoresSafeArea()
     }
 }
 

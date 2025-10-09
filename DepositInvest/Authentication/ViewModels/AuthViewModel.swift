@@ -32,7 +32,7 @@ class AuthViewModel {
         _ = try await Auth.auth().createUser(withEmail: email, password: password)
     }
     
-    func singIn() async throws {
+    func signIn() async throws {
         _ = try await Auth.auth().signIn(withEmail: email, password: password)
     }
     

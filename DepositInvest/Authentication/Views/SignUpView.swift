@@ -20,6 +20,7 @@ enum TargetSignUpPage: Identifiable, View {
 }
 
 struct SignUpView: View {
+    @Environment(\.dismiss) var dismiss
     @State private var selectedPage: TargetSignUpPage?
     @Environment(AuthViewModel.self) private var authViewModel
     
@@ -33,7 +34,6 @@ struct SignUpView: View {
                 } label:{
                     Text("Google Sign Up")
                         .frame(width: 300, height: 100)
-                        
                 }
                 .buttonBorderShape(.roundedRectangle)
                 .buttonStyle(.borderedProminent)
@@ -41,11 +41,17 @@ struct SignUpView: View {
                 Button {
                     selectedPage = .emailSignUpView
                 } label:{
-                  Text("Email Sign Up")
+                  Text("Sign up with Email")
                         .frame(width: 300, height: 100)
                 }
                 .buttonBorderShape(.roundedRectangle)
                 .buttonStyle(.borderedProminent)
+            }.toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel", systemImage: "chevron.backward") {
+                        dismiss()
+                    }
+                }
             }
         }.fullScreenCover(item: $selectedPage) {
             presentedView in presentedView
@@ -56,33 +62,45 @@ struct SignUpView: View {
 
 
 struct EmailSignUpView: View {
+    @Environment(\.dismiss) var dismiss
     @Environment(AuthViewModel.self) private var authViewModel
     
     @State private var isSignUp = false
     
     var body: some View {
-        VStack {
-            Button {
-                signOut()
-            } label: {
-                Text("Sign out")
-            }
-            TextField("Email", text: Bindable(authViewModel).email)
-            
-            SecureField("Password", text: Bindable(authViewModel).password)
-            Button {
-                authenticate()
-            } label:{
-                Text("Google Sign Up")
-                    .frame(width: 300, height: 100)
-                    
-            }
-            .buttonBorderShape(.roundedRectangle)
-            .buttonStyle(.borderedProminent)
-            .tint(.green)
-            
-            
-        }.padding()
+        NavigationStack {
+            VStack {
+                Button {
+                    signOut()
+                    if authViewModel.authState == .notAuthenticated {
+                            dismiss()
+                    }
+                } label: {
+                    Text("Sign out")
+                }
+                TextField("Email", text: Bindable(authViewModel).email)
+                
+                SecureField("Password", text: Bindable(authViewModel).password)
+                Button {
+                    authenticate()
+                } label:{
+                    Text("Google Sign Up")
+                        .frame(width: 300, height: 100)
+                        
+                }
+                .buttonBorderShape(.roundedRectangle)
+                .buttonStyle(.borderedProminent)
+                .tint(.green)
+            }.padding()
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel", systemImage: "chevron.backward", action: {
+                            dismiss()
+                        })
+                    }
+                }.toolbarVisibility(.visible, for: .navigationBar)
+        }
+        
     }
     
     func signOut() {
